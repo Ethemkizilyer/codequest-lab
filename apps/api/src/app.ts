@@ -8,6 +8,7 @@ import cookieParser from "cookie-parser";
 import { learningPathRouter } from "./modules/learning-paths/learning-path.routes.js";
 import { questRouter } from "./modules/learning-paths/quest.routes.js";
 import { progressRouter } from "./modules/progress/progress.routes.js";
+import { dashboardRouter } from "./modules/dashboard/dashboard.routes.js";
 
 export const createApp = () => {
   const app = express();
@@ -21,6 +22,7 @@ export const createApp = () => {
   app.use("/api/v1/auth", authRouter);
   app.use("/api/v1/learning-paths/:learningPathId/quests", questRouter);
   app.use("/api/v1", progressRouter);
+  app.use("/api/v1", dashboardRouter);
   app.use("/api/v1/learning-paths", learningPathRouter);
 
   app.use((_request, _response, next) => {
