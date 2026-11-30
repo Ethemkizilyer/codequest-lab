@@ -74,3 +74,25 @@ export type UpdateQuestInput = z.infer<
 export const questIdParamsSchema = z.object({
   questId: z.string().cuid(),
 });
+
+export const learningPathSummarySchema = z.object({
+  id: z.string(),
+  slug: z.string(),
+  title: z.string(),
+  description: z.string(),
+  isPublished: z.boolean(),
+  createdAt: z.string().datetime(),
+  updatedAt: z.string().datetime(),
+});
+
+export const learningPathListResponseSchema = z.object({
+  data: z.array(learningPathSummarySchema),
+});
+
+export type LearningPathSummary = z.infer<
+  typeof learningPathSummarySchema
+>;
+
+export type LearningPathListResponse = z.infer<
+  typeof learningPathListResponseSchema
+>;
