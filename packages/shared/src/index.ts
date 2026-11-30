@@ -5,9 +5,7 @@ export const healthResponseSchema = z.object({
   service: z.literal("codequest-api"),
 });
 
-export type HealthResponse = z.infer<
-  typeof healthResponseSchema
->;
+export type HealthResponse = z.infer<typeof healthResponseSchema>;
 
 export {
   registerUserSchema,
@@ -27,6 +25,10 @@ export {
   createQuestSchema,
   updateQuestSchema,
   questIdParamsSchema,
+  learningPathSummarySchema,
+  learningPathListResponseSchema,
+  type LearningPathSummary,
+  type LearningPathListResponse,
   type CreateLearningPathInput,
   type UpdateLearningPathInput,
   type CreateQuestInput,
