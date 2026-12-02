@@ -30,6 +30,28 @@ h3 { margin: 4rem 0 0.5rem; font-size: 2rem; font-weight: 400; letter-spacing: -
 .quest-card p { margin: 0; font: 0.9rem Arial, sans-serif; opacity: 0.72; }
 .text-button { position: absolute; bottom: 1.5rem; left: 1.5rem; border: 0; padding: 0; color: inherit; background: transparent; font: 700 0.78rem Arial, sans-serif; }
 .text-button span { margin-left: 0.5rem; }
+.primary-button { display: inline-block; text-decoration: none; }
+.paths-shell, .path-detail-shell { min-height: 100vh; padding: 5vw 8vw; background: radial-gradient(circle at 80% 10%, #e3f6a5 0 12%, transparent 34%), var(--paper); }
+.paths-header { display: flex; align-items: end; justify-content: space-between; gap: 2rem; border-bottom: 1px solid var(--line); padding-bottom: 3rem; }
+.paths-header h1, .path-detail-header h1 { max-width: 900px; font-size: clamp(3.5rem, 8vw, 8rem); }
+.paths-intro { max-width: 550px; color: var(--muted); font: 1.1rem/1.5 Arial, sans-serif; }
+.path-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 3rem; }
+.path-card { min-height: 300px; padding: 1.5rem; color: var(--ink); border: 1px solid var(--line); background: rgba(255, 255, 255, 0.3); text-decoration: none; transition: transform 180ms ease, background 180ms ease; }
+.path-card:nth-child(2n) { background: var(--coral); }
+.path-card:hover { transform: translateY(-5px); background: var(--lime); }
+.path-kicker, .path-arrow, .back-link { font: 700 0.72rem Arial, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+.path-card h2 { margin-top: 5rem; }
+.path-card p { max-width: 38rem; color: var(--muted); font: 0.95rem/1.5 Arial, sans-serif; }
+.path-arrow { display: block; margin-top: 2rem; letter-spacing: normal; text-transform: none; }
+.back-link { display: inline-block; margin-bottom: 3rem; color: var(--ink); text-decoration: none; letter-spacing: normal; text-transform: none; }
+.path-detail-header { max-width: 900px; margin-bottom: 6rem; }
+.path-detail-header > p:last-child { max-width: 600px; color: var(--muted); font: 1.1rem/1.5 Arial, sans-serif; }
+.quest-list { display: grid; gap: 0.5rem; margin-top: 2rem; }
+.quest-row { display: grid; grid-template-columns: 4rem 1fr auto; align-items: center; gap: 1.5rem; border-bottom: 1px solid var(--line); padding: 1rem 0; }
+.quest-order { font: 700 0.8rem Arial, sans-serif; }
+.quest-copy h3 { margin: 0.4rem 0; font-size: clamp(1.4rem, 3vw, 2.5rem); }
+.quest-copy p { margin: 0; color: var(--muted); font: 0.9rem/1.4 Arial, sans-serif; }
+.quest-row > strong { white-space: nowrap; font: 700 0.8rem Arial, sans-serif; }
 .auth-shell { display: grid; min-height: 100vh; place-items: center; padding: 2rem; background: radial-gradient(circle at 15% 20%, #f9c6a4 0 10%, transparent 34%), var(--paper); }
 .auth-card { width: min(100%, 540px); padding: clamp(2rem, 6vw, 4.5rem); border: 1px solid var(--line); background: rgba(255, 255, 255, 0.42); }
 .auth-card h1 { font-size: clamp(3rem, 8vw, 6rem); }
@@ -62,3 +84,4 @@ h3 { margin: 4rem 0 0.5rem; font-size: 2rem; font-weight: 400; letter-spacing: -
 .recent-item > strong { white-space: nowrap; font: 700 0.9rem Arial, sans-serif; }
 @media (max-width: 700px) { .shell { padding: 3rem 1.25rem; } .hero { padding-bottom: 6rem; } .quest-grid { grid-template-columns: 1fr; } .section-heading { align-items: start; flex-direction: column; gap: 0.8rem; } }
 @media (max-width: 700px) { .dashboard-shell { padding: 3rem 1.25rem; } .dashboard-header { align-items: start; flex-direction: column; } .stats-grid { grid-template-columns: 1fr; margin-bottom: 4rem; } .stat-card { min-height: 140px; } .stat-card strong { margin-top: 2rem; } .recent-item { align-items: start; flex-direction: column; gap: 0.75rem; } }
+@media (max-width: 700px) { .paths-shell, .path-detail-shell { padding: 3rem 1.25rem; } .paths-header { align-items: start; flex-direction: column; } .path-grid { grid-template-columns: 1fr; } .path-card h2 { margin-top: 3rem; } .quest-row { grid-template-columns: 2rem 1fr; gap: 0.75rem; } .quest-row > strong { grid-column: 2; } }

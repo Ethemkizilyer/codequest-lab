@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const quests = [
   { title: "API kaşifi", detail: "İlk endpoint'ini tasarla", level: "Başlangıç" },
   { title: "Veri mimarı", detail: "İlişkisel modeli kur", level: "Orta" },
@@ -14,9 +16,9 @@ export default function HomePage() {
           Gerçek ürünler geliştirirken backend, frontend ve mimari kararları
           küçük görevlerle keşfet.
         </p>
-        <button className="primary-button" type="button">
+        <Link className="primary-button" href="/learning-paths">
           İlk göreve başla <span aria-hidden="true">→</span>
-        </button>
+        </Link>
       </section>
 
       <section className="quest-section" aria-labelledby="quest-heading">
