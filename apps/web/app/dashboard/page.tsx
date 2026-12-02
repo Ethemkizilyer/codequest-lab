@@ -36,10 +36,33 @@ export default function DashboardPage() {
     void loadDashboard();
   }, [accessToken, isLoading, router]);
 
-  if (isLoading || user === null || dashboard === null) {
+  if (isLoading || user === null) {
     return (
       <main className="dashboard-shell">
         <p className="loading-state">Loading your quest board...</p>
+      </main>
+    );
+  }
+
+  if (errorMessage !== null) {
+    return (
+      <main className="dashboard-shell">
+        <p className="eyebrow">CODEQUEST LAB / DASHBOARD</p>
+        <h1>Something went wrong.</h1>
+        <p className="form-error" role="alert">
+          {errorMessage}
+        </p>
+        <Link className="text-link" href="/learning-paths">
+          Explore learning paths →
+        </Link>
+      </main>
+    );
+  }
+
+  if (dashboard === null) {
+    return (
+      <main className="dashboard-shell">
+        <p className="loading-state">Preparing your quest board...</p>
       </main>
     );
   }
@@ -64,12 +87,6 @@ export default function DashboardPage() {
           Sign out
         </button>
       </header>
-
-      {errorMessage === null ? null : (
-        <p className="form-error" role="alert">
-          {errorMessage}
-        </p>
-      )}
 
       <section className="stats-grid" aria-label="Learning summary">
         <article className="stat-card">
