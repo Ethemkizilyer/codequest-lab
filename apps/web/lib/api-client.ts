@@ -72,6 +72,7 @@ export const apiClient = {
 const createHeaders = (accessToken?: string): HeadersInit => {
   const headers: Record<string, string> = {
     Accept: "application/json",
+    "Content-Type": "application/json",
   };
 
   if (accessToken !== undefined) {
