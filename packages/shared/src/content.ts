@@ -154,3 +154,58 @@ export const dashboardSummarySchema = z.object({
 export type DashboardSummary = z.infer<
   typeof dashboardSummarySchema
 >;
+export const questContentSchema = z.object({
+  id: z.string(),
+  learningPathId: z.string(),
+  slug: z.string(),
+  title: z.string(),
+  summary: z.string(),
+  content: z.string(),
+  difficulty: difficultySchema,
+  order: z.number().int(),
+  xp: z.number().int().nonnegative(),
+  createdAt: z.string().datetime(),
+  updatedAt: z.string().datetime(),
+});
+
+export const questListResponseSchema = z.object({
+  data: z.array(questContentSchema),
+});
+
+export const completeQuestResponseSchema = z.object({
+  data: z.object({
+    progress: z.object({
+      questId: z.string(),
+      status: z.enum(["IN_PROGRESS", "COMPLETED"]),
+      completedAt: z.string().datetime().nullable(),
+      earnedXp: z.number().int().nonnegative(),
+    }),
+    totalXp: z.number().int().nonnegative(),
+    alreadyCompleted: z.boolean(),
+  }),
+});
+
+export const progressEntrySchema = z.object({
+  id: z.string(),
+  questId: z.string(),
+  status: z.enum(["IN_PROGRESS", "COMPLETED"]),
+  completedAt: z.string().datetime().nullable(),
+  earnedXp: z.number().int().nonnegative(),
+  quest: z.object({
+    slug: z.string(),
+    title: z.string(),
+    difficulty: difficultySchema,
+    learningPath: z.object({
+      slug: z.string(),
+      title: z.string(),
+    }),
+  }),
+});
+
+export const progressListResponseSchema = z.object({
+  data: z.array(progressEntrySchema),
+});
+
+export type QuestContent = z.infer<typeof questContentSchema>;
+export type CompleteQuestResponse = z.infer<typeof completeQuestResponseSchema>;
+export type ProgressEntry = z.infer<typeof progressEntrySchema>;

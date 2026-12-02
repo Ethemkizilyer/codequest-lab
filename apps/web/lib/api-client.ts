@@ -53,6 +53,49 @@ export const apiClient = {
     return schema.parse(data);
   },
 
+  async patch<T>(
+    path: string,
+    body: unknown,
+    schema: z.ZodType<T>,
+    accessToken?: string,
+  ): Promise<T> {
+    return this.requestWithBody("PATCH", path, body, schema, accessToken);
+  },
+
+  async delete(path: string, accessToken?: string): Promise<void> {
+    const response = await fetch(`${apiUrl}${path}`, {
+      method: "DELETE",
+      headers: createHeaders(accessToken),
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      throw await response.json();
+    }
+  },
+
+  async requestWithBody<T>(
+    method: "POST" | "PATCH",
+    path: string,
+    body: unknown,
+    schema: z.ZodType<T>,
+    accessToken?: string,
+  ): Promise<T> {
+    const response = await fetch(`${apiUrl}${path}`, {
+      method,
+      headers: createHeaders(accessToken),
+      credentials: "include",
+      body: JSON.stringify(body),
+    });
+    const data: unknown = await response.json();
+
+    if (!response.ok) {
+      throw data;
+    }
+
+    return schema.parse(data);
+  },
+
   async postEmpty(
     path: string,
     accessToken?: string,
