@@ -5,27 +5,41 @@ import {
 import { apiClient } from "../../lib/api-client";
 
 export default async function LearningPathsPage() {
-  const response: LearningPathListResponse =
-    await apiClient.get(
+  let response: LearningPathListResponse | null = null;
+  try {
+    response = await apiClient.get(
       "/learning-paths",
       learningPathListResponseSchema,
     );
+  } catch {
+    return (
+      <main className="status-shell">
+        <p className="eyebrow">CODEQUEST LAB / PATHS</p>
+        <h1>Paths are temporarily offline.</h1>
+        <p className="intro">The API could not be reached. Start it and refresh this page.</p>
+      </main>
+    );
+  }
 
   return (
-    <main>
-      <h1>Learning Paths</h1>
+    <main className="paths-shell">
+      <p className="eyebrow">CODEQUEST LAB / PATHS</p>
+      <h1>Choose your next path.</h1>
 
       {response.data.length === 0 ? (
-        <p>No learning paths are available yet.</p>
+        <p className="empty-state">No learning paths are available yet.</p>
       ) : (
-        <ul>
+        <div className="path-grid">
           {response.data.map((learningPath) => (
-            <li key={learningPath.id}>
+            <article className="path-card" key={learningPath.id}>
               <h2>{learningPath.title}</h2>
               <p>{learningPath.description}</p>
-            </li>
+              <a className="text-button" href={`/learning-paths/${learningPath.slug}`}>
+                Explore path ↗
+              </a>
+            </article>
           ))}
-        </ul>
+        </div>
       )}
     </main>
   );

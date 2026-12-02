@@ -9,6 +9,9 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: Georgia, "Times New Roman", serif; }
+.site-nav { display: flex; justify-content: space-between; gap: 2rem; padding: 1rem 8vw; border-bottom: 1px solid var(--line); font: 700 .8rem Arial, sans-serif; }
+.site-nav a { color: var(--ink); text-decoration: none; }
+.site-nav div { display: flex; gap: 1rem; }
 button { font: inherit; cursor: pointer; }
 .shell { min-height: 100vh; padding: 7vw 8vw; background: radial-gradient(circle at 85% 10%, #e3f6a5 0 12%, transparent 34%), var(--paper); }
 .hero { max-width: 800px; padding-bottom: 12vw; }
@@ -30,4 +33,36 @@ h3 { margin: 4rem 0 0.5rem; font-size: 2rem; font-weight: 400; letter-spacing: -
 .quest-card p { margin: 0; font: 0.9rem Arial, sans-serif; opacity: 0.72; }
 .text-button { position: absolute; bottom: 1.5rem; left: 1.5rem; border: 0; padding: 0; color: inherit; background: transparent; font: 700 0.78rem Arial, sans-serif; }
 .text-button span { margin-left: 0.5rem; }
+.paths-shell, .status-shell { min-height: 100vh; padding: 6rem 8vw; background: linear-gradient(135deg, var(--paper), #e8efcf); }
+.status-shell { display: grid; align-content: center; justify-items: start; min-height: 70vh; }
+.back-link { display: inline-block; margin-bottom: 4rem; color: var(--muted); font: 700 .8rem Arial, sans-serif; text-decoration: none; }
+.path-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+.path-card { min-height: 250px; padding: 1.5rem; border: 1px solid var(--line); background: rgba(255,255,255,.5); }
+.path-card h2 { margin: 2rem 0 1rem; }
+.path-card p { min-height: 4rem; color: var(--muted); font: 1rem/1.5 Arial, sans-serif; }
+.path-card .text-button { position: static; display: inline-block; margin-top: 1rem; text-decoration: none; }
+.quest-list, .recent-list { margin-top: 5rem; }
+.quest-row, .recent-item { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.quest-row > span:nth-child(2) { display: grid; flex: 1; gap: .4rem; }
+.quest-row small { color: var(--muted); font: .85rem Arial, sans-serif; }
+.quest-row .level { float: none; white-space: nowrap; }
+.empty-state { color: var(--muted); font: 1rem/1.5 Arial, sans-serif; }
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 4rem; }
+.stat-card { display: grid; gap: .5rem; padding: 1.5rem; background: var(--ink); color: var(--paper); }
+.stat-card strong { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 400; }
+.stat-card span { color: var(--lime); font: .75rem Arial, sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+.recent-item h3 { margin: 0 0 .3rem; font-size: 1.5rem; }
+.recent-item p { margin: 0; color: var(--muted); font: .85rem Arial, sans-serif; }
+.recent-item strong { color: var(--coral); font: 700 1rem Arial, sans-serif; white-space: nowrap; }
+.section-heading a { color: var(--coral); font: 700 .8rem Arial, sans-serif; text-decoration: none; }
+.auth-shell { display: grid; place-items: center; min-height: 80vh; padding: 3rem 1.25rem; background: radial-gradient(circle at 80% 20%, #e3f6a5, transparent 35%), var(--paper); }
+.auth-card { width: min(100%, 460px); padding: 2rem; border: 1px solid var(--line); background: rgba(255,255,255,.55); }
+.auth-form { display: grid; gap: .8rem; }
+.auth-form h1 { margin-bottom: 1rem; font-size: clamp(3rem, 8vw, 5rem); }
+.auth-form label { font: 700 .75rem Arial, sans-serif; text-transform: uppercase; }
+.auth-form input, .auth-form textarea { width: 100%; border: 1px solid var(--line); padding: .85rem; color: var(--ink); background: rgba(255,255,255,.6); font: 1rem Arial, sans-serif; }
+.auth-form textarea { min-height: 8rem; resize: vertical; }
+.form-error { color: var(--coral); font: .85rem Arial, sans-serif; }
+button:disabled { cursor: wait; opacity: .55; }
 @media (max-width: 700px) { .shell { padding: 3rem 1.25rem; } .hero { padding-bottom: 6rem; } .quest-grid { grid-template-columns: 1fr; } .section-heading { align-items: start; flex-direction: column; gap: 0.8rem; } }
+@media (max-width: 700px) { .paths-shell, .status-shell { padding: 3rem 1.25rem; } .path-grid, .stat-grid { grid-template-columns: 1fr; } .site-nav { padding: 1rem 1.25rem; } .site-nav div { gap: .55rem; flex-wrap: wrap; justify-content: end; } .quest-row { align-items: start; flex-wrap: wrap; } }

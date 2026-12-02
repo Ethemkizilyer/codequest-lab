@@ -27,3 +27,22 @@ export const loginUserSchema = z.object({
 export type LoginUserInput = z.infer<typeof loginUserSchema>;
 
 export type RegisterUserInput = z.infer<typeof registerUserSchema>;
+
+export const publicUserSchema = z.object({
+  id: z.string(),
+  email: z.string().email(),
+  displayName: z.string(),
+  role: z.enum(["USER", "ADMIN"]),
+  createdAt: z.string().datetime(),
+});
+
+export const authResponseSchema = z.object({
+  data: z.object({
+    accessToken: z.string(),
+    user: publicUserSchema,
+  }),
+});
+
+export const currentUserResponseSchema = z.object({
+  data: publicUserSchema,
+});

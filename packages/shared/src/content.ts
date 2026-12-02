@@ -85,8 +85,37 @@ export const learningPathSummarySchema = z.object({
   updatedAt: z.string().datetime(),
 });
 
+export const questSummarySchema = z.object({
+  id: z.string(),
+  slug: z.string(),
+  title: z.string(),
+  summary: z.string(),
+  difficulty: difficultySchema,
+  order: z.number(),
+  xp: z.number(),
+});
+
+export const learningPathDetailSchema = learningPathSummarySchema.extend({
+  quests: z.array(questSummarySchema),
+});
+
 export const learningPathListResponseSchema = z.object({
   data: z.array(learningPathSummarySchema),
+});
+
+export const learningPathDetailResponseSchema = z.object({
+  data: learningPathDetailSchema,
+});
+
+export const questListResponseSchema = z.object({
+  data: z.array(
+    questSummarySchema.extend({
+      learningPathId: z.string(),
+      content: z.string(),
+      createdAt: z.string().datetime(),
+      updatedAt: z.string().datetime(),
+    }),
+  ),
 });
 
 export type LearningPathSummary = z.infer<
@@ -96,3 +125,6 @@ export type LearningPathSummary = z.infer<
 export type LearningPathListResponse = z.infer<
   typeof learningPathListResponseSchema
 >;
+
+export type LearningPathDetail = z.infer<typeof learningPathDetailSchema>;
+export type QuestSummary = z.infer<typeof questSummarySchema>;

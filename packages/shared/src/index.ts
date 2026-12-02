@@ -10,6 +10,9 @@ export type HealthResponse = z.infer<typeof healthResponseSchema>;
 export {
   registerUserSchema,
   loginUserSchema,
+  publicUserSchema,
+  authResponseSchema,
+  currentUserResponseSchema,
   type LoginUserInput,
   type RegisterUserInput,
 } from "./auth.js";
@@ -27,10 +30,21 @@ export {
   questIdParamsSchema,
   learningPathSummarySchema,
   learningPathListResponseSchema,
+  learningPathDetailResponseSchema,
+  questListResponseSchema,
   type LearningPathSummary,
   type LearningPathListResponse,
+  type LearningPathDetail,
+  type QuestSummary,
   type CreateLearningPathInput,
   type UpdateLearningPathInput,
   type CreateQuestInput,
   type UpdateQuestInput,
 } from "./content.js";
+
+export {
+  dashboardResponseSchema,
+  progressResponseSchema,
+  completeQuestResponseSchema,
+  type DashboardSummary,
+} from "./dashboard.js";

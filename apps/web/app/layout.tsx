@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +12,18 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="tr" suppressHydrationWarning>
-      <body>{children}</body>
+      <body>
+        <nav className="site-nav">
+          <Link href="/">CodeQuest Lab</Link>
+          <div>
+            <Link href="/learning-paths">Paths</Link>
+            <Link href="/progress">Progress</Link>
+            <Link href="/dashboard">Dashboard</Link>
+            <Link href="/login">Login</Link>
+          </div>
+        </nav>
+        {children}
+      </body>
     </html>
   );
 }
