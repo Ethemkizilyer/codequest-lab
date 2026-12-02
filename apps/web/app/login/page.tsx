@@ -1,12 +1,14 @@
 "use client";
 
-import { authResponseSchema, loginUserSchema } from "@codequest/shared";
+import { loginUserSchema } from "@codequest/shared";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { apiClient, getApiErrorMessage } from "../../lib/api-client";
+import { useAuth } from "../../features/auth/auth-context";
+import { getApiErrorMessage } from "../../lib/api-client";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -19,8 +21,7 @@ export default function LoginPage() {
       return;
     }
     try {
-      const result = await apiClient.post("/auth/login", input.data, authResponseSchema);
-      sessionStorage.setItem("codequest_access_token", result.data.accessToken);
+      await login(input.data);
       router.push("/dashboard");
     } catch (error: unknown) {
       setMessage(getApiErrorMessage(error));

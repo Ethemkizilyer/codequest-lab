@@ -46,3 +46,6 @@ export const authResponseSchema = z.object({
 export const currentUserResponseSchema = z.object({
   data: publicUserSchema,
 });
+
+export type PublicUser = z.infer<typeof publicUserSchema>;
+export type AuthResponse = z.infer<typeof authResponseSchema>;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { Providers } from "./providers";
 
 export const metadata: Metadata = {
   title: "CodeQuest Lab",
@@ -22,7 +23,7 @@ export default function RootLayout({
             <Link href="/login">Login</Link>
           </div>
         </nav>
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

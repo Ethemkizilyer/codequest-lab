@@ -15,6 +15,8 @@ export {
   currentUserResponseSchema,
   type LoginUserInput,
   type RegisterUserInput,
+  type PublicUser,
+  type AuthResponse,
 } from "./auth.js";
 
 export {
