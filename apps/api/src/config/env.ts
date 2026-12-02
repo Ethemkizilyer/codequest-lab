@@ -11,6 +11,7 @@ const environmentSchema = z.object({
   JWT_ACCESS_SECRET: z.string().min(32),
 
   JWT_ACCESS_EXPIRES_IN: z.enum(["15m", "30m", "1h"]).default("15m"),
+  WEB_URL: z.string().url().default("http://localhost:3000"),
 });
 
 export const env = environmentSchema.parse(process.env);

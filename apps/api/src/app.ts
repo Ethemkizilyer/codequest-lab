@@ -9,11 +9,14 @@ import { learningPathRouter } from "./modules/learning-paths/learning-path.route
 import { questRouter } from "./modules/learning-paths/quest.routes.js";
 import { progressRouter } from "./modules/progress/progress.routes.js";
 import { dashboardRouter } from "./modules/dashboard/dashboard.routes.js";
+import cors from "cors";
+import { env } from "./config/env.js";
 
 export const createApp = () => {
   const app = express();
 
   app.disable("x-powered-by");
+  app.use(cors({ origin: env.WEB_URL, credentials: true }));
   app.use(express.json());
   app.use(cookieParser());
 
