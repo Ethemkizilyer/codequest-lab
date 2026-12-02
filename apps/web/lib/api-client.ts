@@ -15,12 +15,12 @@ export const apiClient = {
   async get<T>(
     path: string,
     schema: z.ZodType<T>,
+    accessToken?: string,
   ): Promise<T> {
     const response = await fetch(`${apiUrl}${path}`, {
       method: "GET",
-      headers: {
-        Accept: "application/json",
-      },
+      headers: createHeaders(accessToken),
+      credentials: "include",
       cache: "no-store",
     });
     const data: unknown = await response.json();
@@ -31,4 +31,52 @@ export const apiClient = {
 
     return schema.parse(data);
   },
+
+  async post<T>(
+    path: string,
+    body: unknown,
+    schema: z.ZodType<T>,
+    accessToken?: string,
+  ): Promise<T> {
+    const response = await fetch(`${apiUrl}${path}`, {
+      method: "POST",
+      headers: createHeaders(accessToken),
+      credentials: "include",
+      body: JSON.stringify(body),
+    });
+    const data: unknown = await response.json();
+
+    if (!response.ok) {
+      throw data;
+    }
+
+    return schema.parse(data);
+  },
+
+  async postEmpty(
+    path: string,
+    accessToken?: string,
+  ): Promise<void> {
+    const response = await fetch(`${apiUrl}${path}`, {
+      method: "POST",
+      headers: createHeaders(accessToken),
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      throw await response.json();
+    }
+  },
+};
+
+const createHeaders = (accessToken?: string): HeadersInit => {
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+  };
+
+  if (accessToken !== undefined) {
+    headers.Authorization = `Bearer ${accessToken}`;
+  }
+
+  return headers;
 };

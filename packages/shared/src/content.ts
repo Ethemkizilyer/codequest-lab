@@ -96,3 +96,38 @@ export type LearningPathSummary = z.infer<
 export type LearningPathListResponse = z.infer<
   typeof learningPathListResponseSchema
 >;
+
+export const dashboardSummarySchema = z.object({
+  data: z.object({
+    user: z.object({
+      displayName: z.string(),
+      totalXp: z.number().int(),
+    }),
+    progress: z.object({
+      completedQuestCount: z.number().int().nonnegative(),
+      totalQuestCount: z.number().int().nonnegative(),
+      completionPercentage: z.number().int().min(0).max(100),
+    }),
+    recentQuests: z.array(
+      z.object({
+        id: z.string(),
+        completedAt: z.string().datetime().nullable(),
+        earnedXp: z.number().int().nonnegative(),
+        quest: z.object({
+          id: z.string(),
+          slug: z.string(),
+          title: z.string(),
+          difficulty: difficultySchema,
+          learningPath: z.object({
+            slug: z.string(),
+            title: z.string(),
+          }),
+        }),
+      }),
+    ),
+  }),
+});
+
+export type DashboardSummary = z.infer<
+  typeof dashboardSummarySchema
+>;
