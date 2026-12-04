@@ -16,7 +16,7 @@
     "build": "npm run build -w @codequest/shared && npm run build -w @codequest/api && npm run build -w @codequest/web",
     "lint": "npm run lint -w @codequest/api && npm run lint -w @codequest/web",
     "typecheck": "npm run typecheck -w @codequest/api && npm run typecheck -w @codequest/web && npm run typecheck -w @codequest/shared",
-    "test": "npm run test -w @codequest/api"
+    "test": "npm run test -w @codequest/api && npm run test -w @codequest/web"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
