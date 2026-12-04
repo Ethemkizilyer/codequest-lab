@@ -135,6 +135,7 @@ Tüm endpoint'ler `/api/v1` prefix'ini kullanır.
 | `GET` | `/learning-paths/:id/quests` | Path quest'lerini listeler | Hayır |
 | `POST` | `/learning-paths` | Path oluşturur | Admin |
 | `POST` | `/learning-paths/:id/quests` | Quest oluşturur | Admin |
+| `GET` | `/quests/:questId` | Quest detayını ve içeriğini getirir | Hayır |
 | `POST` | `/quests/:questId/complete` | Quest'i tamamlar | Evet |
 | `GET` | `/me/dashboard` | Dashboard özetini getirir | Evet |
 | `GET` | `/me/progress` | Kullanıcının ilerlemesini getirir | Evet |

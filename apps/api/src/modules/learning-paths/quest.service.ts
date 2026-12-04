@@ -91,6 +91,36 @@ export const listPublishedQuests = async (
   });
 };
 
+export const getPublishedQuestById = async (questId: string) => {
+  const quest = await prisma.quest.findFirst({
+    where: {
+      id: questId,
+      learningPath: {
+        isPublished: true,
+      },
+    },
+    select: {
+      ...questSelect,
+      learningPath: {
+        select: {
+          slug: true,
+          title: true,
+        },
+      },
+    },
+  });
+
+  if (quest === null) {
+    throw new AppError({
+      statusCode: 404,
+      code: "QUEST_NOT_FOUND",
+      message: "Quest was not found",
+    });
+  }
+
+  return quest;
+};
+
 export const createQuest = async (
   learningPathId: string,
   input: CreateQuestInput,

@@ -5,6 +5,7 @@ import { authorize } from "../../middleware/authorize.js";
 import {
   createQuestController,
   deleteQuestController,
+  getQuestController,
   listQuestsController,
   updateQuestController,
 } from "./quest.controller.js";
@@ -12,6 +13,13 @@ import {
 export const questRouter = Router({
   mergeParams: true,
 });
+
+export const questDetailRouter = Router();
+
+questDetailRouter.get(
+  "/:questId",
+  getQuestController,
+);
 
 questRouter.get("/", listQuestsController);
 

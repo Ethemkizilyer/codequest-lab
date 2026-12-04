@@ -64,5 +64,11 @@ h3 { margin: 4rem 0 0.5rem; font-size: 2rem; font-weight: 400; letter-spacing: -
 .auth-form textarea { min-height: 8rem; resize: vertical; }
 .form-error { color: var(--coral); font: .85rem Arial, sans-serif; }
 button:disabled { cursor: wait; opacity: .55; }
+.nav-user { color: var(--coral); }
+.nav-signout { border: 0; padding: 0; color: var(--muted); background: transparent; font: inherit; }
+.nav-signout:hover { color: var(--coral); }
+.path-detail-shell { min-height: 100vh; padding: 6rem 8vw; background: linear-gradient(135deg, var(--paper), #e8efcf); }
+.quest-content { max-width: 720px; margin: 3rem 0; padding: 2rem; border: 1px solid var(--line); background: rgba(255,255,255,.5); font: 1rem/1.7 Arial, sans-serif; white-space: pre-wrap; }
+.static-button { position: static; margin-top: 2rem; }
 @media (max-width: 700px) { .shell { padding: 3rem 1.25rem; } .hero { padding-bottom: 6rem; } .quest-grid { grid-template-columns: 1fr; } .section-heading { align-items: start; flex-direction: column; gap: 0.8rem; } }
 @media (max-width: 700px) { .paths-shell, .status-shell { padding: 3rem 1.25rem; } .path-grid, .stat-grid { grid-template-columns: 1fr; } .site-nav { padding: 1rem 1.25rem; } .site-nav div { gap: .55rem; flex-wrap: wrap; justify-content: end; } .quest-row { align-items: start; flex-wrap: wrap; } }

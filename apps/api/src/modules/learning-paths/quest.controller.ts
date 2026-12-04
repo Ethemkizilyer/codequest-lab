@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import {
   createQuestSchema,
+  questIdParamsSchema,
   questLearningPathIdParamsSchema,
   questParamsSchema,
   updateQuestSchema,
@@ -8,6 +9,7 @@ import {
 import {
   createQuest,
   deleteQuest,
+  getPublishedQuestById,
   listPublishedQuests,
   updateQuest,
 } from "./quest.service.js";
@@ -23,6 +25,19 @@ export const listQuestsController = async (
 
   response.status(200).json({
     data: quests,
+  });
+};
+
+export const getQuestController = async (
+  request: Request,
+  response: Response,
+) => {
+  const { questId } = questIdParamsSchema.parse(request.params);
+
+  const quest = await getPublishedQuestById(questId);
+
+  response.status(200).json({
+    data: quest,
   });
 };
 
